@@ -12,12 +12,12 @@ db = firestore.client()
 DEBUG = False
 
 #CSV Variables
-CSV_PATH = 'C:/Users/vinicius.carvalho/Downloads/cpfs-julina.csv'
+CSV_PATH = 'C:/Users/amauri/Downloads/cpfs-bingopus-natal2026.csv'
 COL_NAME = 0
 COL_DOCUMENT = 1
 
 #Game Parameters
-gamesByPerson = 3
+gamesByPerson = 4
 gameIdStart = 1
 
 def generateGame():
@@ -137,7 +137,7 @@ def createAllGamesFromCSV():
         input('Press ENTER to continue...')
 
     with open(CSV_PATH, newline='\n', encoding='utf-8') as csvfile:
-        reader = csv.reader(csvfile, delimiter=';')
+        reader = csv.reader(csvfile, delimiter=',')
         for person in reader:
             if DEBUG is True:
                 print('document={}\t nome={}'.format(person[COL_DOCUMENT].replace('.', '').replace('-', ''), person[COL_NAME]))
